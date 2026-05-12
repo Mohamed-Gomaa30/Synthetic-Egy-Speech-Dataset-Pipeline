@@ -1,7 +1,7 @@
 {
-  "feature_directory": "specs/001-foundation-architecture",
-  "feature_name": "Phase 0 — Configuration & Environment",
-  "branch": "001-foundation-architecture",
+  "feature_directory": "specs/002-prompt-extraction",
+  "feature_name": "Phase 1 — Prompt Extraction",
+  "branch": "002-prompt-extraction",
   "status": "draft",
-  "created": "2026-05-11"
+  "created": "2026-05-12"
 }

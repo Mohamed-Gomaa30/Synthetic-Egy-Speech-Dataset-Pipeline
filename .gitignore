@@ -1,0 +1,14 @@
+config.yaml
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+*.tmp
+*.swp
+.env*
+data/
+audio/
