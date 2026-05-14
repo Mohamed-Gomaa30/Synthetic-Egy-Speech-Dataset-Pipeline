@@ -21,4 +21,6 @@ output/**
 !output/tables/
 !output/tables/**
 !output/*.jsonl
-hf_dataset/ 
+!output/*.json
+
+hf_dataset/

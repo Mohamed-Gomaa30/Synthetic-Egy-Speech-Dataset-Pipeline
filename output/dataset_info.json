@@ -1,0 +1,59 @@
+{
+  "dataset_name": "Whitened Egyptian Arabic TTS Training Dataset",
+  "description": "High-quality synthetic speech dataset for Egyptian TTS, generated using best-of-selection from 4 TTS models.",
+  "total_prompts": 1000,
+  "tts_models_used": [
+    "lahgtna",
+    "chatterbox_egyptian",
+    "egtts_v01",
+    "habibi"
+  ],
+  "best_selection_counts": {
+    "lahgtna": 626,
+    "chatterbox_egyptian": 243,
+    "egtts_v01": 118,
+    "habibi": 13
+  },
+  "overall_acceptance_rate": 0.598,
+  "per_model_acceptance": {
+    "chatterbox_egyptian": {
+      "total": 999,
+      "accepted": 301,
+      "acceptance_rate": 0.3013
+    },
+    "lahgtna": {
+      "total": 1000,
+      "accepted": 400,
+      "acceptance_rate": 0.4
+    },
+    "unknown": {
+      "total": 0,
+      "accepted": 0,
+      "acceptance_rate": 0.0
+    },
+    "egtts_v01": {
+      "total": 988,
+      "accepted": 181,
+      "acceptance_rate": 0.1832
+    },
+    "habibi": {
+      "total": 1000,
+      "accepted": 10,
+      "acceptance_rate": 0.01
+    }
+  },
+  "mean_mos": 1.9378,
+  "mean_synth_wer": 0.1956,
+  "quality_metrics_present": [
+    "accepted",
+    "best_audio",
+    "cer_degradation",
+    "duration",
+    "id",
+    "mcd",
+    "model",
+    "mos",
+    "original_audio_path",
+    "real_cer"
+  ]
+}
