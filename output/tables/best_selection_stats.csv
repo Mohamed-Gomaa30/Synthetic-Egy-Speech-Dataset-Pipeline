@@ -1,0 +1,6 @@
+selection_reason,count,avg_synth_wer,avg_duration,avg_silence_ratio,avg_mos
+highest_mos_tiebreak,78,0.1762,8.209,0.2189,2.1429
+lowest_synth_cer_tiebreak,3,0.2536,8.8933,0.2459,1.3433
+lowest_synth_wer_fallback,402,0.247,7.6942,0.328,1.5637
+lowest_synth_wer_null_degradation,9,0.1712,9.3711,0.2381,2.1178
+lowest_wer_degradation,508,0.1579,8.207,0.2466,2.2026

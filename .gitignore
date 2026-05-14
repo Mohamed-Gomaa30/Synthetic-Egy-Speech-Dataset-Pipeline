@@ -1,4 +1,4 @@
-config.yaml
+.env
 __pycache__/
 *.pyc
 .venv/
@@ -12,3 +12,13 @@ dist/
 .env*
 data/
 audio/
+logs/
+.pipeline_lock
+*.log
+training_dataset/
+model_weights/
+output/**
+!output/tables/
+!output/tables/**
+!output/*.jsonl
+hf_dataset/ 

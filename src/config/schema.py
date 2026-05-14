@@ -10,6 +10,7 @@ class SourceDatasetConfig(BaseModel):
     sample_limit: Optional[int] = Field(default=None, gt=0)
     text_column: str = Field(default="text", min_length=1)
     audio_column: str = Field(default="audio", min_length=1)
+    cache_dir: Optional[str] = Field(default="data/cache", min_length=1)
 
 
 class TTSModelConfig(BaseModel):
@@ -55,7 +56,6 @@ class SynthesisConfig(BaseModel):
     batch_size: int = Field(default=1, ge=1)
     retries: int = Field(default=3, ge=1, le=10)
     caching: bool = Field(default=True)
-    max_tokens: int = Field(default=500, gt=0)
 
 
 class AcceptanceRulesConfig(BaseModel):
@@ -66,6 +66,14 @@ class AcceptanceRulesConfig(BaseModel):
     require_silence_check: bool = Field(default=True)
     require_wer_check: bool = Field(default=True)
     require_degradation_check: bool = Field(default=True)
+
+
+class MOSConfig(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    model_id: str = Field(default="sarulab-speech/UTMOSv2", pattern=r'^[a-zA-Z0-9_-]+/[a-zA-Z0-9._-]+$')
+    device: Optional[str] = Field(default=None, pattern=r'^(cuda|cpu)$')
+    fallback_to_heuristic: bool = Field(default=True)
 
 
 class GPUConfig(BaseModel):
@@ -85,16 +93,36 @@ _DEFAULT_TTS_MODELS = [
 ]
 
 
+class ExportConfig(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    output_dir: str = Field(default="output", min_length=1)
+    sample_size: int = Field(default=50, ge=1)
+    include_training_manifest: bool = Field(default=True)
+
+
+class OrchestrationConfig(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    log_dir: str = Field(default="logs", min_length=1)
+    report_path: str = Field(default="data/pipeline_report.json", min_length=1, pattern=r'\.json$')
+    progress_interval: int = Field(default=100, ge=1)
+    force_rerun: bool = Field(default=False)
+
+
 class PipelineConfig(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
     source: SourceDatasetConfig = Field(default_factory=SourceDatasetConfig)
-    tts_models: list[TTSModelConfig] = Field(default_factory=lambda: [TTSModelConfig(**m) for m in _DEFAULT_TTS_MODELS], min_length=4, max_length=4)
+    tts_models: list[TTSModelConfig] = Field(default_factory=lambda: [TTSModelConfig(**m) for m in _DEFAULT_TTS_MODELS], min_length=1, max_length=4)
     asr: ASRConfig = Field(default_factory=ASRConfig)
     quality: QualityThresholdConfig = Field(default_factory=QualityThresholdConfig)
     synthesis: SynthesisConfig = Field(default_factory=SynthesisConfig)
     acceptance: AcceptanceRulesConfig = Field(default_factory=AcceptanceRulesConfig)
     gpu: GPUConfig = Field(default_factory=GPUConfig)
+    mos: MOSConfig = Field(default_factory=MOSConfig)
+    export: ExportConfig = Field(default_factory=ExportConfig)
+    orchestration: OrchestrationConfig = Field(default_factory=OrchestrationConfig)
     hf_token: Optional[SecretStr] = Field(default=None)
 
     @model_validator(mode='after')

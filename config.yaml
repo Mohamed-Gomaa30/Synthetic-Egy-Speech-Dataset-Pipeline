@@ -1,0 +1,73 @@
+# Egyptian Arabic Synthetic Speech Dataset Pipeline Configuration
+# Validated for GPU (Tesla T4 16GB) - process models sequentially
+
+source:
+  dataset_id: "MohamedGomaa30/Egyptian-Speech-Audio-Text-1k"
+  split: "train"
+  text_column: "text"
+  audio_column: "audio"
+  sample_limit: 1000
+  cache_dir: "data/cache"
+
+tts_models:
+  - name: "chatterbox_egyptian"
+    model_id: "oddadmix/chatterbox-egyptian-v0"
+    sample_rate: 24000
+    device: "cuda"
+  - name: "lahgtna"
+    model_id: "oddadmix/lahgtna-omnivoice-v2"
+    sample_rate: 24000
+    device: "cuda"
+  - name: "habibi"
+    model_id: "SWivid/Habibi-TTS"
+    sample_rate: 24000
+    device: "cuda"
+  - name: "egtts_v01"
+    model_id: "OmarSamir/EGTTS-V0.1"
+    sample_rate: 24000
+    device: "cuda"
+
+asr:
+  model_id: "NAMAA-Space/EgypTalk-ASR-v2"
+  batch_size: 6
+  mixed_precision: false
+  device: "cpu"  # Run ASR on CPU to avoid GPU memory conflicts with TTS models
+
+quality:
+  max_absolute_wer: 0.30
+  max_wer_degradation: 0.15
+  min_duration_sec: 1.0
+  max_duration_sec: 30.0
+  max_silence_ratio: 0.3
+
+synthesis:
+  workers: 1
+  batch_size: 1
+  retries: 3
+  caching: true
+
+acceptance:
+  auto_accept: true
+  require_duration_check: true
+  require_silence_check: true
+  require_wer_check: true
+  require_degradation_check: true
+
+gpu:
+  device: "cuda"
+  max_memory_gb: 14
+  auto_batch_size: true
+  fallback_to_cpu: true
+
+export:
+  output_dir: "output"
+  sample_size: 50
+  include_training_manifest: true
+
+orchestration:
+  log_dir: "logs"
+  report_path: "data/pipeline_report.json"
+  progress_interval: 100
+  force_rerun: false
+
+# To adapt for a different dialect, replace all Hugging Face identifiers above with dialect-appropriate ones

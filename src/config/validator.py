@@ -6,7 +6,7 @@ from pydantic import ValidationError
 
 from src.config.schema import PipelineConfig
 
-_VALID_TOP_LEVEL_KEYS = {"source", "tts_models", "asr", "quality", "synthesis", "acceptance", "gpu", "hf_token"}
+_VALID_TOP_LEVEL_KEYS = {"source", "tts_models", "asr", "quality", "synthesis", "acceptance", "gpu", "mos", "hf_token", "export", "orchestration"}
 _REQUIRED_SECTIONS = {"source", "tts_models", "asr", "quality", "synthesis", "acceptance", "gpu"}
 
 
@@ -34,11 +34,17 @@ def validate_config(config_dict: dict, check_gpu: bool = True) -> tuple[list[dic
 
     if "tts_models" in config_dict:
         tts_list = config_dict.get("tts_models", [])
-        if len(tts_list) != 4:
+        if len(tts_list) < 1:
             errors.append({
                 "field": "tts_models",
                 "value": len(tts_list),
-                "message": f"Exactly 4 TTS models required; found {len(tts_list)}",
+                "message": f"At least 1 TTS model required; found {len(tts_list)}",
+            })
+        elif len(tts_list) > 4:
+            errors.append({
+                "field": "tts_models",
+                "value": len(tts_list),
+                "message": f"At most 4 TTS models allowed; found {len(tts_list)}",
             })
         else:
             names = [m.get("name", "") for m in tts_list if isinstance(m, dict)]
@@ -145,5 +151,5 @@ if __name__ == "__main__":
             if isinstance(m, dict):
                 param_count += len(m)
 
-    print(f"Configuration valid: 7 sections, 4 TTS models, {param_count} parameters")
+    print(f"Configuration valid: 7 sections, {len(tts_list)} TTS models, {param_count} parameters")
     sys.exit(0)

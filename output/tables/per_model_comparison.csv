@@ -1,0 +1,5 @@
+model,total_samples,accepted_count,accepted_rate,avg_synth_wer,avg_synth_cer,avg_real_wer,avg_real_cer,avg_duration,avg_silence_ratio,avg_mos,avg_mcd,avg_wer_degradation
+chatterbox_egyptian,999,301,0.3013,0.3772,0.1492,0.315,0.1155,7.4181,0.263,1.2982,12.9335,0.0624
+egtts_v01,988,181,0.1832,0.4002,0.2225,0.3138,0.1146,14.3108,0.3322,1.2619,11.8222,0.0878
+habibi,1000,10,0.01,0.573,0.3668,0.315,0.1156,5.9794,0.3733,1.0168,12.2142,0.2569
+lahgtna,1000,400,0.4,0.2037,0.0693,0.315,0.1156,8.1219,0.2883,1.9023,12.0568,-0.1105

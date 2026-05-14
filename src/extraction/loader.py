@@ -23,7 +23,28 @@ logger = logging.getLogger(__name__)
 
 def load_source_dataset(config: PipelineConfig) -> Dataset:
     token = config.hf_token.get_secret_value() if config.hf_token else None
-    ds = load_dataset(config.source.dataset_id, split=config.source.split, token=token)
+    cache_dir = config.source.cache_dir
+    
+    # Check if dataset exists in cache
+    from pathlib import Path
+    cache_path = Path(cache_dir) / config.source.dataset_id.replace("/", "_") / config.source.split
+    
+    if cache_path.exists() and any(cache_path.iterdir()):
+        logger.info(f"Loading dataset from local cache: {cache_path}")
+        ds = load_dataset(
+            str(cache_path),
+            split=config.source.split,
+            token=token
+        )
+    else:
+        logger.info(f"Downloading dataset from HF: {config.source.dataset_id}")
+        ds = load_dataset(
+            config.source.dataset_id, 
+            split=config.source.split, 
+            token=token,
+            cache_dir=cache_dir
+        )
+    
     if config.source.sample_limit is not None:
         limit = min(config.source.sample_limit, len(ds))
         ds = ds.select(range(limit))

@@ -1,7 +1,7 @@
 {
-  "feature_directory": "specs/002-prompt-extraction",
-  "feature_name": "Phase 1 — Prompt Extraction",
-  "branch": "002-prompt-extraction",
+  "feature_directory": "specs/005-orchestration-logging-docs",
+  "feature_name": "Phase 5 — Orchestration, Logging & Documentation",
+  "branch": "005-orchestration-logging-docs",
   "status": "draft",
   "created": "2026-05-12"
 }
